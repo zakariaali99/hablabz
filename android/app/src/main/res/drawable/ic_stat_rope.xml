@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أيقونة التنبيه الصغيرة: حبل بمقبضين -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M5.5,14C3.5,7.500 7,3.500 12,3.500S20.500,7.500 18.500,14"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" />
+    <path android:pathData="M5.500,15l1.100,5M18.500,15l-1.100,5"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M12,9.500m-2.500,0a2.500,2.500 0,1 1,5 0a2.500,2.500 0,1 1,-5 0" android:fillColor="#FFFFFFFF" />
+</vector>

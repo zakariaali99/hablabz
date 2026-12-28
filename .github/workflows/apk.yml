@@ -1,0 +1,29 @@
+# يفحص الكود ويشغّل الاختبارات ويبني ملف APK جاهزًا للتثبيت.
+name: APK
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release --target-platform android-arm,android-arm64 --build-number ${{ github.run_number }}
+      - run: mv build/app/outputs/flutter-apk/app-release.apk hablabz.apk && ls -lh hablabz.apk
+      - uses: actions/upload-artifact@v7
+        with: { name: hablabz-apk, path: hablabz.apk, retention-days: 30 }
