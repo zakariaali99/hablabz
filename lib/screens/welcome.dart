@@ -12,7 +12,7 @@ class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => DarkPage(
+  Widget build(BuildContext context) => StagePage(
     child: Column(
       children: [
         const SizedBox(height: 12),
@@ -34,7 +34,7 @@ class WelcomeScreen extends StatelessWidget {
         const Text(
           'خطواتك وتمارينك وحرق جسمك،\nبأرقام مبنية على بياناتك أنت.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: C.onDark),
+          style: TextStyle(color: C.onStage),
         ),
         const SizedBox(height: 24),
         BigButton(
@@ -50,9 +50,9 @@ class WelcomeScreen extends StatelessWidget {
   );
 }
 
-/// خلفية خضراء داكنة ونص أبيض.
-class DarkPage extends StatelessWidget {
-  const DarkPage({
+/// صفحة بلون واحد هادئ خلف الشخصية.
+class StagePage extends StatelessWidget {
+  const StagePage({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.fromLTRB(24, 16, 24, 20),
@@ -62,25 +62,13 @@ class DarkPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion(
-    value: SystemUiOverlayStyle.light,
+    value: SystemUiOverlayStyle.dark,
     child: Scaffold(
-      backgroundColor: C.deep,
-      body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: darkGlow),
-        child: SafeArea(
-          child: Padding(
-            padding: padding,
-            child: SizedBox(
-              width: double.infinity,
-              child: IconTheme.merge(
-                data: const IconThemeData(color: Colors.white),
-                child: DefaultTextStyle.merge(
-                  style: const TextStyle(color: Colors.white),
-                  child: child,
-                ),
-              ),
-            ),
-          ),
+      backgroundColor: C.stage,
+      body: SafeArea(
+        child: Padding(
+          padding: padding,
+          child: SizedBox(width: double.infinity, child: child),
         ),
       ),
     ),

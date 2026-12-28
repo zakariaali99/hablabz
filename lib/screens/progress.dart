@@ -186,7 +186,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         height: 330,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          gradient: stageGlow,
+          color: C.stage,
           borderRadius: BorderRadius.circular(26),
         ),
         child: Stack(
@@ -207,7 +207,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
               end: 12,
               child: Tile(
                 radius: 13,
-                color: const Color(0x29FFFFFF),
+                color: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 10,
@@ -215,11 +215,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 onTap: () => setState(() => back = !back),
                 child: const Text(
                   'الجهة الأخرى',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
                 ),
               ),
             ),
@@ -240,7 +236,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   begin: AlignmentDirectional.centerStart,
                   end: AlignmentDirectional.centerEnd,
                   colors: [
-                    Color(0xFFB9CBC4),
+                    Color(0xFFDCD8D0),
                     Color(0xFFE9B25A),
                     Color(0xFFE0662A),
                   ],

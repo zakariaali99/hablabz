@@ -30,9 +30,7 @@ class Shell extends StatelessWidget {
         if (!popped) store.openTab(0);
       },
       child: AnnotatedRegion(
-        value: now == 0
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
+        value: now == 0 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.dark,
         child: Scaffold(
           body: KeyedSubtree(key: ValueKey(now), child: _tabs[now].$3),
           bottomNavigationBar: Material(

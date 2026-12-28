@@ -21,7 +21,7 @@ class ExerciseInfoScreen extends StatelessWidget {
     final e = exercise, q = singleSession(e), minutes = sessionMinutes(q);
     final stage = (MediaQuery.sizeOf(context).height * .42).clamp(240.0, 380.0);
     return AnnotatedRegion(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: Column(
           children: [
@@ -31,7 +31,7 @@ class ExerciseInfoScreen extends StatelessWidget {
                 children: [
                   Container(
                     height: stage,
-                    decoration: const BoxDecoration(gradient: stageGlow),
+                    decoration: const BoxDecoration(color: C.stage),
                     child: Stack(
                       children: [
                         Positioned.fill(
@@ -41,10 +41,7 @@ class ExerciseInfoScreen extends StatelessWidget {
                         const SafeArea(
                           child: Padding(
                             padding: EdgeInsets.all(10),
-                            child: IconTheme(
-                              data: IconThemeData(color: Colors.white),
-                              child: BackTap(),
-                            ),
+                            child: BackTap(),
                           ),
                         ),
                       ],
@@ -114,7 +111,7 @@ class ExerciseInfoScreen extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(vertical: 10),
                           clipBehavior: Clip.antiAlias,
                           decoration: BoxDecoration(
-                            gradient: stageGlow,
+                            color: C.stage,
                             borderRadius: BorderRadius.circular(22),
                           ),
                           child: Row(

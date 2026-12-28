@@ -88,14 +88,14 @@ class _DayPainter extends CustomPainter {
     canvas.drawLine(
       Offset(24, ty),
       Offset(w - 24, ty),
-      Paint()..color = Colors.white24,
+      Paint()..color = C.stageLine,
     );
     _text(
       canvas,
       'هدفك ${c.target}',
       Offset(w - 24, ty - 3),
       0,
-      color: const Color(0xFFC9DBD5),
+      color: C.onStage,
     );
     _dashes(
       canvas,
@@ -104,7 +104,7 @@ class _DayPainter extends CustomPainter {
           Offset(x(t), y(c.expectedAt(t))),
       ],
       Paint()
-        ..color = C.onDark
+        ..color = C.onStage
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = 1.6,
@@ -144,32 +144,26 @@ class _DayPainter extends CustomPainter {
           ..shader = ui.Gradient.linear(
             Offset(0, points.last.dy),
             Offset(0, h - 34),
-            [const Color(0x6BE9A23B), const Color(0x00E9A23B)],
+            [const Color(0x59E9A23B), const Color(0x00E9A23B)],
           ),
       )
       ..drawPath(
         line,
         Paint()
-          ..color = C.glow
+          ..color = C.rope
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3.5
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round,
       )
-      ..drawCircle(points.last, 10, Paint()..color = const Color(0x47F3BD6C))
-      ..drawCircle(points.last, 5, Paint()..color = Colors.white);
+      ..drawCircle(points.last, 10, Paint()..color = const Color(0x40DB7A1E))
+      ..drawCircle(points.last, 5, Paint()..color = C.rope);
 
     final by = h - 6;
-    _text(canvas, clockText(p.wake), Offset(w - 24, by), 0, color: C.onDark);
-    _text(canvas, clockText(p.sleep), Offset(24, by), 1, color: C.onDark);
+    _text(canvas, clockText(p.wake), Offset(w - 24, by), 0, color: C.onStage);
+    _text(canvas, clockText(p.sleep), Offset(24, by), 1, color: C.onStage);
     if (end - p.wake > 210 && p.sleep - end > 225) {
-      _text(
-        canvas,
-        'الآن',
-        Offset(points.last.dx, by),
-        .5,
-        color: Colors.white,
-      );
+      _text(canvas, 'الآن', Offset(points.last.dx, by), .5, color: C.ink);
     }
   }
 

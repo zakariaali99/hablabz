@@ -44,12 +44,12 @@ class _ReadyScreenState extends State<ReadyScreen> {
         LineRow(
           title: title,
           body: body,
-          softColor: C.onDark,
-          divider: last ? Colors.transparent : Colors.white12,
+          softColor: C.onStage,
+          divider: last ? Colors.transparent : C.stageLine,
           trailing: Text(grouped(value), style: T.number(26)),
         );
 
-    return DarkPage(
+    return StagePage(
       padding: const EdgeInsets.fromLTRB(24, 10, 24, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +64,7 @@ class _ReadyScreenState extends State<ReadyScreen> {
                 const Text('هذه خطتك اليومية', style: T.h1),
                 const Text(
                   'محسوبة من بياناتك، وتتغير إذا غيّرتها.',
-                  style: TextStyle(color: C.onDark),
+                  style: TextStyle(color: C.onStage),
                 ),
                 const SizedBox(height: 18),
                 Text.rich(
@@ -100,7 +100,7 @@ class _ReadyScreenState extends State<ReadyScreen> {
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
               'سنطلب إذن عدّ الخطوات وإذن التنبيهات، ويمكنك رفض أي منهما.',
-              style: TextStyle(color: C.onDark, fontSize: 14),
+              style: TextStyle(color: C.onStage, fontSize: 14),
             ),
           ),
           BigButton(

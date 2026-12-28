@@ -153,7 +153,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       onPopInvokedWithResult: (popped, _) {
         if (!popped) _askStop();
       },
-      child: DarkPage(
+      child: StagePage(
         padding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
         child: Column(
           children: [
@@ -194,7 +194,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                   ? 'الفترة ${w.index + 1} من ${w.intervals.length}'
                   : e.tip,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: C.onDark),
+              style: const TextStyle(color: C.onStage),
             ),
             const SizedBox(height: 8),
             Row(
@@ -256,8 +256,8 @@ class _Segments extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(
                   minHeight: 4,
-                  color: C.amber,
-                  backgroundColor: Colors.white24,
+                  color: C.rope,
+                  backgroundColor: C.stageLine,
                   value: i < workout.index
                       ? 1
                       : i == workout.index
@@ -287,7 +287,7 @@ class Pair extends StatelessWidget {
         Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: C.onDark, fontSize: 14),
+          style: const TextStyle(color: C.onStage, fontSize: 14),
         ),
       ],
     ),
@@ -313,7 +313,7 @@ class DoneScreen extends StatelessWidget {
       onPopInvokedWithResult: (popped, _) {
         if (!popped) home();
       },
-      child: DarkPage(
+      child: StagePage(
         child: Column(
           children: [
             const SizedBox(height: 8),

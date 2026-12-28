@@ -1,4 +1,4 @@
-// يحوّل مجسّم التصميم (design/source/figure.js) إلى صور متتابعة يعرضها Flutter.
+// يحوّل المجسّم ثلاثي الأبعاد (tool/figure.js) إلى صور متتابعة يعرضها Flutter.
 // التشغيل: node tool/render_figure.js m   ثم   node tool/render_figure.js f
 // يحتاج Playwright. لا يلزم تشغيله إلا إذا تغيّر المجسّم نفسه.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
@@ -10,7 +10,7 @@ const ids = ['walk', 'rope', 'run', 'squat', 'push', 'plank', 'toe', 'sit', 'tre
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage();
-  await p.addScriptTag({ content: fs.readFileSync(path.join(root, 'design/source/figure.js'), 'utf8') + ';window.Fig=Fig;' });
+  await p.addScriptTag({ content: fs.readFileSync(path.join(root, 'tool/figure.js'), 'utf8') + ';window.Fig=Fig;' });
   const save = (n, u) => fs.writeFileSync(path.join(out, n + '.webp'), Buffer.from(u.split(',')[1], 'base64'));
   for (const id of ids) {
     const [n, cols, size, full] = loop[id] || [28, 7, 512, 0];
@@ -35,7 +35,7 @@ const ids = ['walk', 'rope', 'run', 'squat', 'push', 'plank', 'toe', 'sit', 'tre
   // خريطة العضلات: جسم محايد، وفوقه طبقة خفيفة وطبقة قوية لكل عضلة، من الأمام والخلف.
   for (const [side, yaw] of [['front', 0], ['back', Math.PI]]) {
     const r = await p.evaluate(({ sex, yaw }) => {
-      const S = 640, look = { sex, yaw, zoom: 1.08, top: '#b9cbc4', leg: '#b9cbc4', skin: '#b9cbc4', rim: '#9fd8cc' };
+      const S = 640, look = { sex, yaw, zoom: 1.08, top: '#dcd8d0', leg: '#dcd8d0', skin: '#dcd8d0', rim: '#ffffff' };
       const shot = heat => { const c = document.createElement('canvas'), s = document.createElement('canvas'); c.width = c.height = S * 2; s.width = s.height = S;
         Fig.draw(c, 'stand', 0, { ...look, heat }); const g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, S, S); return s; };
       const base = shot(Array(8).fill(0)), A = base.getContext('2d').getImageData(0, 0, S, S).data, o = { base: base.toDataURL('image/webp', .9) };

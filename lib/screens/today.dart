@@ -54,14 +54,14 @@ class TodayScreen extends StatelessWidget {
   }
 }
 
-/// تغمق الخلفية كلما اقترب المساء.
-List<Color> _sky(double part) => part < .3
-    ? const [Color(0xFF2F7F73), Color(0xFF17564E)]
+/// لون واحد هادئ يتغير مع اليوم: صباح، ظهر، مغرب، ليل.
+Color _sky(double part) => part < .3
+    ? const Color(0xFFD8E8EE)
     : part < .65
-    ? const [Color(0xFF23695F), Color(0xFF114740)]
+    ? C.stage
     : part < .82
-    ? const [Color(0xFF1C5850), Color(0xFF0E3B36)]
-    : const [Color(0xFF14463F), Color(0xFF092A27)];
+    ? const Color(0xFFD9D8EA)
+    : const Color(0xFFCCCFE5);
 
 class _Hero extends StatelessWidget {
   const _Hero({required this.store, required this.coach, required this.alert});
@@ -70,86 +70,70 @@ class _Hero extends StatelessWidget {
   final bool alert;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: _sky(coach.dayPart(coach.now)),
-      ),
-    ),
+  Widget build(BuildContext context) => ColoredBox(
+    color: _sky(coach.dayPart(coach.now)),
     child: SafeArea(
       bottom: false,
-      child: IconTheme.merge(
-        data: const IconThemeData(color: Colors.white),
-        child: DefaultTextStyle.merge(
-          style: const TextStyle(color: Colors.white),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'حبلبز',
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                    const Expanded(
+                      child: Text(
+                        'حبلبز',
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
                         ),
-                        IconTap(
-                          Icons.notifications_none_rounded,
-                          'التنبيهات',
-                          dot: alert,
-                          onTap: () => openSheet(context, const NotesSheet()),
+                      ),
+                    ),
+                    IconTap(
+                      Icons.notifications_none_rounded,
+                      'التنبيهات',
+                      dot: alert,
+                      onTap: () => openSheet(context, const NotesSheet()),
+                    ),
+                    IconTap(
+                      Icons.person_outline_rounded,
+                      'بياناتي',
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ProfileScreen(),
                         ),
-                        IconTap(
-                          Icons.person_outline_rounded,
-                          'بياناتي',
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const ProfileScreen(),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '${weekDays[store.todayIndex]}، ${clockText(coach.now)}',
-                      style: const TextStyle(color: C.onDark),
-                    ),
-                    const SizedBox(height: 6),
-                    TweenAnimationBuilder(
-                      tween: Tween(begin: 0.0, end: coach.burn),
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 900),
-                      curve: Curves.easeOutCubic,
-                      builder: (_, v, _) =>
-                          Text(grouped(v), style: T.number(76)),
-                    ),
-                    Text(
-                      'سعرة حرقتها بالحركة، من ${coach.target}',
-                      style: const TextStyle(
-                        fontSize: 17,
-                        color: Color(0xFFC9DBD5),
                       ),
                     ),
                   ],
                 ),
-              ),
-              DayCurve(coach),
-              const SizedBox(height: 16),
-            ],
+                Text(
+                  '${weekDays[store.todayIndex]}، ${clockText(coach.now)}',
+                  style: const TextStyle(color: C.onStage),
+                ),
+                const SizedBox(height: 6),
+                TweenAnimationBuilder(
+                  tween: Tween(begin: 0.0, end: coach.burn),
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 900),
+                  curve: Curves.easeOutCubic,
+                  builder: (_, v, _) => Text(grouped(v), style: T.number(76)),
+                ),
+                Text(
+                  'سعرة حرقتها بالحركة، من ${coach.target}',
+                  style: const TextStyle(fontSize: 17, color: C.onStage),
+                ),
+              ],
+            ),
           ),
-        ),
+          DayCurve(coach),
+          const SizedBox(height: 16),
+        ],
       ),
     ),
   );

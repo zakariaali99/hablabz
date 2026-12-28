@@ -23,7 +23,7 @@ class BigButton extends StatelessWidget {
       ButtonLook.main => (C.pine, Colors.white),
       ButtonLook.amber => (C.amber, C.onAmber),
       ButtonLook.quiet => (C.pale, C.ink),
-      ButtonLook.glass => (const Color(0x1FFFFFFF), Colors.white),
+      ButtonLook.glass => (const Color(0x8CFFFFFF), C.ink),
     };
     return SizedBox(
       width: double.infinity,
@@ -401,7 +401,7 @@ Future<R?> openSheet<R>(BuildContext context, Widget child) =>
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: C.bg,
-      barrierColor: const Color(0xBF06201D),
+      barrierColor: const Color(0x990F1F2A),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),

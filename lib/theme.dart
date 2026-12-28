@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 abstract final class C {
   static const pine = Color(0xFF0E3B36);
-  static const deep = Color(0xFF092A27);
   static const teal = Color(0xFF2D7468);
   static const ink = Color(0xFF10302C);
   static const soft = Color(0xFF58706A);
@@ -11,9 +10,11 @@ abstract final class C {
   static const line = Color(0xFFDCE5E0);
   static const pale = Color(0xFFDFE9E4);
   static const amber = Color(0xFFE9A23B);
-  static const glow = Color(0xFFF3BD6C);
+  static const rope = Color(0xFFDB7A1E); // منحنى اليوم، بلون الحبل
   static const onAmber = Color(0xFF241603);
-  static const onDark = Color(0xFFA9C4BD); // نص ثانوي فوق الأخضر
+  static const stage = Color(0xFFC9DDE8); // الأزرق الهادئ خلف الشخصية
+  static const onStage = Color(0xFF3F5866); // نص ثانوي فوق الأزرق
+  static const stageLine = Color(0x2610302C); // خطوط خفيفة فوق الأزرق
 }
 
 const fontName = 'PlexArabic';
@@ -43,19 +44,6 @@ abstract final class T {
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 }
-
-/// خلفية الشاشات الداكنة.
-const darkGlow = RadialGradient(
-  center: Alignment(0, -.3),
-  radius: 1.1,
-  colors: [Color(0xFF1F6158), C.pine, C.deep],
-  stops: [0, .55, 1],
-);
-const stageGlow = RadialGradient(
-  radius: .8,
-  colors: [Color(0xFF256B61), C.pine, C.deep],
-  stops: [0, .68, 1],
-);
 
 ThemeData appTheme() => ThemeData(
   fontFamily: fontName,

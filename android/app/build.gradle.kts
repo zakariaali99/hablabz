@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "ly.hablabz.hablabz"
-    compileSdk = flutter.compileSdkVersion
+    // مكتبات أندرويد الحديثة تطلب 37 للبناء، ولا يغيّر هذا الهواتف المدعومة.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
