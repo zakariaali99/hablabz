@@ -1,0 +1,7 @@
+name: Probe
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
