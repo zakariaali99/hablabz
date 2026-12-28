@@ -60,7 +60,7 @@ class _HablabzAppState extends State<HablabzApp> {
   Widget build(BuildContext context) => StoreScope(
     store: widget.store,
     child: MaterialApp(
-      title: 'حبلبز',
+      title: 'نوض تحرك',
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
       locale: const Locale('ar'),

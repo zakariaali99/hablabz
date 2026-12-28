@@ -86,7 +86,7 @@ class _Hero extends StatelessWidget {
                   children: [
                     const Expanded(
                       child: Text(
-                        'حبلبز',
+                        'نوض تحرك',
                         style: TextStyle(
                           fontSize: 21,
                           fontWeight: FontWeight.w700,

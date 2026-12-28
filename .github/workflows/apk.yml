@@ -24,6 +24,6 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --release --target-platform android-arm,android-arm64 --build-number ${{ github.run_number }}
-      - run: mv build/app/outputs/flutter-apk/app-release.apk hablabz.apk && ls -lh hablabz.apk
+      - run: mv build/app/outputs/flutter-apk/app-release.apk nod-taharrak.apk && ls -lh nod-taharrak.apk
       - uses: actions/upload-artifact@v7
-        with: { name: hablabz-apk, path: hablabz.apk, retention-days: 30 }
+        with: { name: nod-taharrak-apk, path: nod-taharrak.apk, retention-days: 30 }
