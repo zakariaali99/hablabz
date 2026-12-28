@@ -17,7 +17,7 @@ class WelcomeScreen extends StatelessWidget {
       children: [
         const SizedBox(height: 12),
         const Text(
-          'حبلبز',
+          'نوض تحرك',
           style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
         ),
         const Expanded(

@@ -171,7 +171,9 @@ class NotesSheet extends StatelessWidget {
             if (v && !ok && context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('اسمح لحبلبز بالتنبيهات من إعدادات الهاتف.'),
+                  content: Text(
+                    'اسمح لتطبيق «نوض تحرك» بالتنبيهات من إعدادات الهاتف.',
+                  ),
                 ),
               );
               Navigator.pop(context);
@@ -312,7 +314,7 @@ class StepsSheet extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.only(top: 10),
               child: Text(
-                'إن لم يظهر الطلب، فاسمح بـ«النشاط البدني» لحبلبز من إعدادات الهاتف.',
+                'إن لم يظهر الطلب، فاسمح بإذن النشاط البدني لتطبيق «نوض تحرك» من إعدادات الهاتف.',
                 style: T.small,
               ),
             ),
